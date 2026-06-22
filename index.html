@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAILSATTORNEYS | Legal Excellence</title>
+  <meta name="description" content="DAILSATTORNEYS — a fresh, fearless law firm committed to delivering expert legal counsel with integrity, precision, and unwavering dedication to justice." />
+  <meta property="og:title" content="DAILSATTORNEYS | Legal Excellence" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailsattorneys.my.canva.site/dailsattorneys" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/tabler-icons.min.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     ADMIN BAR
+════════════════════════════════════════════════════════ -->
+<div id="admin-bar">
+  <div class="admin-bar-left">
+    <span class="admin-dot"></span>
+    <span>Admin Mode — DAILSATTORNEYS</span>
+  </div>
+  <div class="admin-actions">
+    <button class="admin-btn admin-btn-edit" id="btn-edit">
+      <i class="ti ti-pencil"></i> Edit Content
+    </button>
+    <button class="admin-btn admin-btn-save" id="btn-save">
+      <i class="ti ti-device-floppy"></i> Save Changes
+    </button>
+    <button class="admin-btn admin-btn-edit" id="btn-reset" style="border-color:rgba(220,80,80,0.35);color:#e88;">
+      <i class="ti ti-refresh"></i> Reset
+    </button>
+    <button class="admin-btn admin-btn-logout" id="btn-logout">
+      <i class="ti ti-logout"></i> Logout
+    </button>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="admin-modal" role="dialog" aria-modal="true" aria-label="Admin login">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div class="modal-logo">DAILSATTORNEYS</div>
+    <div class="modal-sub">Admin Access</div>
+    <form id="login-form" novalidate>
+      <div class="modal-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="dails@attorneys.com" autocomplete="email" required />
+      </div>
+      <div class="modal-group">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••••••" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="modal-submit">Sign In</button>
+      <div class="modal-error" id="login-error"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════ -->
+<header id="navbar" role="banner">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">DAILSATTORNEYS</a>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#practice">Practice Areas</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/deborah-dailo-aa5167301/" target="_blank" rel="noopener noreferrer"
+         class="nav-linkedin" aria-label="DAILSATTORNEYS on LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452H16.893V14.883C16.893 13.555 16.866 11.846 15.041 11.846C13.191 11.846 12.905 13.291 12.905 14.785V20.452H9.351V9H12.765V10.561H12.811C13.288 9.661 14.448 8.711 16.181 8.711C19.782 8.711 20.448 11.081 20.448 14.166V20.452H20.447ZM5.337 7.433C4.193 7.433 3.274 6.507 3.274 5.368C3.274 4.23 4.194 3.305 5.337 3.305C6.477 3.305 7.401 4.23 7.401 5.368C7.401 6.507 6.476 7.433 5.337 7.433ZM7.119 20.452H3.555V9H7.119V20.452Z"/></svg>
+      </a>
+
+      <a href="#contact" class="btn btn-gold nav-cta">Free Consultation</a>
+
+      <!-- Admin trigger (hidden, activated via secret link) -->
+      <a href="#" id="modal-open" aria-label="Admin login"
+         style="font-size:0.6rem;color:rgba(136,128,120,0.25);letter-spacing:0.1em;text-decoration:none;"
+         title="Admin">⚙</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <a href="#about">About</a>
+  <a href="#practice">Practice Areas</a>
+  <a href="#team">Our Team</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+  <a href="https://www.linkedin.com/in/deborah-dailo-aa5167301/" target="_blank" rel="noopener noreferrer"
+     style="color:var(--gold);font-size:1rem;font-family:var(--sans);letter-spacing:0.1em;">
+    <i class="ti ti-brand-linkedin"></i> LinkedIn
+  </a>
+  <a href="https://www.instagram.com/dailsattorneys" target="_blank" rel="noopener noreferrer"
+     style="color:var(--gold);font-size:1rem;font-family:var(--sans);letter-spacing:0.1em;">
+    <i class="ti ti-brand-instagram"></i> Instagram
+  </a>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-text" aria-hidden="true">LAW</div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="hero-eyebrow" data-edit="hero-eyebrow">Excellence in Legal Advocacy</p>
+        <h1 class="hero-h1">
+          <span data-edit="hero-h1-line1">Justice is not just</span><br>
+          <span data-edit="hero-h1-line2">a word — it is our</span><br>
+          <em data-edit="hero-h1-em">commitment to you</em>
+        </h1>
+        <p class="hero-desc" data-edit="hero-desc">
+          DAILSATTORNEYS is built on a bold commitment: that every client deserves sharp,
+          fearless legal representation — from day one. Fresh practice, full dedication,
+          and your rights at the centre of everything we do.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Schedule a Consultation</a>
+          <a href="#practice" class="btn btn-ghost">Explore Our Services</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-stat-card">
+          <div class="stat-num" style="font-size:1.6rem;line-height:1.2;" data-edit="stat-num-1">Bold.<br>Fearless.<br>Committed.</div>
+          <div class="stat-label" data-edit="stat-label-1">Our Promise to Every Client</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="stat-num" style="font-size:2rem;" data-edit="stat-num-2">New.</div>
+          <div class="stat-label" data-edit="stat-label-2">Fresh Firm. Full Dedication. Zero Compromise.</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="stat-num" data-edit="stat-num-3">—</div>
+          <div class="stat-label" data-edit="stat-label-3">Client Experiences · Add Yours Here</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="stat-num" data-edit="stat-num-4">—</div>
+          <div class="stat-label" data-edit="stat-label-4">Cases · Growing Every Day</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     MARQUEE
+════════════════════════════════════════════════════════ -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- Duplicated for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Corporate Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Real Estate</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Family Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Criminal Defense</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Estate Planning</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Employment Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Intellectual Property</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Immigration</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Contract Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Litigation &amp; Dispute Resolution</span>
+    <!-- Duplicate -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Corporate Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Real Estate</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Family Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Criminal Defense</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Estate Planning</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Employment Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Intellectual Property</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Immigration</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Contract Law</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Litigation &amp; Dispute Resolution</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <div class="about-main-box">
+          <div class="about-quote-mark" aria-hidden="true">&ldquo;</div>
+          <blockquote class="about-quote" data-edit="about-quote">
+            The strength of the law lies not in its words,
+            but in those who uphold it with integrity.
+          </blockquote>
+          <div class="about-attr" data-edit="about-attr">— Founding Principle, DAILSATTORNEYS</div>
+        </div>
+        <div class="about-badge" aria-label="New firm, full commitment">
+          <div class="about-badge-num" data-edit="badge-num" style="font-size:1.1rem;line-height:1.2;">Day<br>One</div>
+          <div class="about-badge-txt" data-edit="badge-txt">Full<br>Commitment</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <span class="tag" data-edit="about-tag">Who We Are</span>
+        <h2 class="section-title" data-edit="about-title">
+          A Legacy Built<br>on <em>Trust</em>
+        </h2>
+        <p data-edit="about-p1">
+          DAILSATTORNEYS was founded on one conviction: that every person deserves sharp, fearless,
+          and genuinely dedicated legal representation — regardless of how long a firm has been around.
+          We are new, and we are proud of it. A fresh perspective, no bad habits, and full hunger to win for you.
+        </p>
+        <p data-edit="about-p2">
+          Our practice is built on rigour, honesty, and a deep respect for every client who walks through our door.
+          Whether you are an individual facing a personal legal challenge or a business navigating complex terrain,
+          we show up with everything we have — every single time.
+        </p>
+
+        <div class="pillars reveal reveal-delay-1">
+          <div class="pillar-row">
+            <i class="ti ti-user-heart pillar-icon" aria-hidden="true"></i>
+            <div class="pillar-body">
+              <strong data-edit="pillar-1-head">Client-First Approach</strong>
+              <span data-edit="pillar-1-body">Your goals drive every decision we make. We listen before we act.</span>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <i class="ti ti-message-circle-check pillar-icon" aria-hidden="true"></i>
+            <div class="pillar-body">
+              <strong data-edit="pillar-2-head">Transparent Communication</strong>
+              <span data-edit="pillar-2-body">You are never left guessing. We keep you informed at every stage.</span>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <i class="ti ti-trophy pillar-icon" aria-hidden="true"></i>
+            <div class="pillar-body">
+              <strong data-edit="pillar-3-head">Results-Oriented Advocacy</strong>
+              <span data-edit="pillar-3-body">We measure success by outcomes, not hours billed.</span>
+            </div>
+          </div>
+          <div class="pillar-row">
+            <i class="ti ti-lock pillar-icon" aria-hidden="true"></i>
+            <div class="pillar-body">
+              <strong data-edit="pillar-4-head">Strict Confidentiality</strong>
+              <span data-edit="pillar-4-body">Everything shared with us stays protected by attorney-client privilege.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PRACTICE AREAS
+════════════════════════════════════════════════════════ -->
+<section id="practice">
+  <div class="container">
+    <div class="practice-header">
+      <div>
+        <span class="tag" data-edit="practice-tag">What We Do</span>
+        <h2 class="section-title" data-edit="practice-title">Our Practice <em>Areas</em></h2>
+      </div>
+      <p class="section-sub reveal" data-edit="practice-sub">
+        We handle complex legal matters across a broad range of disciplines,
+        ensuring every client receives expert counsel tailored to their unique situation.
+      </p>
+    </div>
+
+    <div class="practice-grid">
+      <div class="practice-card reveal">
+        <div class="pc-num">01</div>
+        <i class="ti ti-building-bank pc-icon" aria-hidden="true"></i>
+        <div class="pc-title" data-edit="pc-title-1">Corporate Law</div>
+        <div class="pc-desc" data-edit="pc-desc-1">Business formation, mergers, acquisitions, and corporate governance for companies of all sizes. We protect your business interests at every stage of growth.</div>
+        <div class="pc-arrow">Learn More &rarr;</div>
+      </div>
+
+      <div class="practice-card reveal reveal-delay-1">
+        <div class="pc-num">02</div>
+        <i class="ti ti-home pc-icon" aria-hidden="true"></i>
+        <div class="pc-title" data-edit="pc-title-2">Real Estate Law</div>
+        <div class="pc-desc" data-edit="pc-desc-2">Property transactions, lease agreements, land disputes, and title issues resolved with efficiency and precision. From acquisition to disposal, we have you covered.</div>
+        <div class="pc-arrow">Learn More &rarr;</div>
+      </div>
+
+      <div class="practice-card reveal reveal-delay-2">
+        <div class="pc-num">03</div>
+        <i class="ti ti-heart pc-icon" aria-hidden="true"></i>
+        <div class="pc-title" data-edit="pc-title-3">Family Law</div>
+        <div class="pc-desc" data-edit="pc-desc-3">Divorce, child custody, adoption, spousal support, and matrimonial matters handled with the sensitivity and discretion they deserve.</div>
+        <div class="pc-arrow">Learn More &rarr;</div>
+      </div>
+
+      <div class="practice-card reveal">
+        <div class="pc-num">04</div>
+        <i class="ti ti-shield pc-icon" aria-hidden="true"></i>
+        <div class="pc-title" data-edit="pc-title-4">Criminal Defense</div>
+        <div class="pc-desc" data-edit="pc-desc-4">Vigorous defense representation from the moment of investigation through trial and appeals. We fight tirelessly to protect your rights and your freedom.</div>
+        <div class="pc-arrow">Learn More &rarr;</div>
+      </div>
+
+      <div class="practice-card reveal reveal-delay-1">
+        <div class="pc-num">05</div>
+        <i class="ti ti-file-certificate pc-icon" aria-hidden="true"></i>
+        <div class="pc-title" data-edit="pc-title-5">Estate Planning</div>
+        <div class="pc-desc" data-edit="pc-desc-5">Wills, trusts, probate administration, and generational wealth protection. Ensure your legacy is preserved and distributed according to your wishes.</div>
+        <div class="pc-arrow">Learn More &rarr;</div>
+      </div>
+
+      <div class="practice-card reveal reveal-delay-2">
+        <div class="pc-num">06</div>
+        <i class="ti ti-briefcase pc-icon" aria-hidden="true"></i>
+        <div class="pc-title" data-edit="pc-title-6">Employment Law</div>
+        <div class="pc-desc" data-edit="pc-desc-6">Workplace rights, wrongful termination, discrimination, and employment contracts. We advocate for both employers and employees seeking fair outcomes.</div>
+        <div class="pc-arrow">Learn More &rarr;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TEAM
+════════════════════════════════════════════════════════ -->
+<section id="team">
+  <div class="container">
+    <span class="tag" data-edit="team-tag">The People Behind Your Case</span>
+    <h2 class="section-title" data-edit="team-title">Meet Our <em>Attorneys</em></h2>
+    <p class="section-sub" data-edit="team-sub">
+      Our team of seasoned legal professionals brings diverse expertise and a shared commitment
+      to delivering the best possible outcomes for every client.
+    </p>
+
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">
+          <div class="team-initials" data-edit="team-initials-1">AD</div>
+          <div class="team-bar"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-name" data-edit="team-name-1">A. Dails</div>
+          <div class="team-role" data-edit="team-role-1">Founding Partner</div>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">
+          <div class="team-initials" data-edit="team-initials-2">JO</div>
+          <div class="team-bar"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-name" data-edit="team-name-2">J. Okonkwo</div>
+          <div class="team-role" data-edit="team-role-2">Corporate Law</div>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">
+          <div class="team-initials" data-edit="team-initials-3">EM</div>
+          <div class="team-bar"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-name" data-edit="team-name-3">E. Mensah</div>
+          <div class="team-role" data-edit="team-role-3">Criminal Defense</div>
+        </div>
+      </div>
+
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar">
+          <div class="team-initials" data-edit="team-initials-4">FA</div>
+          <div class="team-bar"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-name" data-edit="team-name-4">F. Adeyemi</div>
+          <div class="team-role" data-edit="team-role-4">Family &amp; Estate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <span class="tag" data-edit="testi-tag">Client Experiences</span>
+    <h2 class="section-title" data-edit="testi-title">Be Among Our <em>First Voices</em></h2>
+    <p class="section-sub" style="margin-bottom:3rem;" data-edit="testi-intro">
+      We are just getting started — and we would love for you to be part of our story.
+      Every great firm was once new. Reach out, let us serve you, and share your experience.
+    </p>
+
+    <div class="testi-grid">
+      <!-- Slot 1 — editable placeholder -->
+      <div class="testi-card reveal" style="border-style:dashed;">
+        <span class="testi-quote-icon" aria-hidden="true">&ldquo;</span>
+        <div class="testi-stars" aria-label="5 stars">★ ★ ★ ★ ★</div>
+        <p class="testi-text" data-edit="testi-text-1">
+          "Your experience here — we cannot wait to earn it. Be our first client and let us show you what fearless legal representation looks like."
+        </p>
+        <div class="testi-author" data-edit="testi-author-1">— Your Name</div>
+        <div class="testi-company" data-edit="testi-company-1">Our First Client</div>
+      </div>
+
+      <!-- Slot 2 — editable placeholder -->
+      <div class="testi-card reveal reveal-delay-1" style="border-style:dashed;">
+        <span class="testi-quote-icon" aria-hidden="true">&ldquo;</span>
+        <div class="testi-stars" aria-label="5 stars">★ ★ ★ ★ ★</div>
+        <p class="testi-text" data-edit="testi-text-2">
+          "This space is reserved for you. When DAILSATTORNEYS delivers for you, we hope you will tell the world."
+        </p>
+        <div class="testi-author" data-edit="testi-author-2">— Your Name</div>
+        <div class="testi-company" data-edit="testi-company-2">Coming Soon</div>
+      </div>
+
+      <!-- Slot 3 — editable placeholder -->
+      <div class="testi-card reveal reveal-delay-2" style="border-style:dashed;">
+        <span class="testi-quote-icon" aria-hidden="true">&ldquo;</span>
+        <div class="testi-stars" aria-label="5 stars">★ ★ ★ ★ ★</div>
+        <p class="testi-text" data-edit="testi-text-3">
+          "Great things take a first step. Yours could be right here. Reach out and let us get to work for you."
+        </p>
+        <div class="testi-author" data-edit="testi-author-3">— Your Name</div>
+        <div class="testi-company" data-edit="testi-company-3">Coming Soon</div>
+      </div>
+    </div>
+
+    <!-- CTA banner -->
+    <div style="margin-top:3rem;padding:2.5rem;background:var(--bg-card);border:1px solid var(--border);border-top:2px solid var(--gold);text-align:center;" class="reveal">
+      <p style="font-family:var(--serif);font-size:1.25rem;color:var(--white);font-weight:300;margin-bottom:1.25rem;" data-edit="testi-cta-text">
+        Ready to be part of the DAILSATTORNEYS story?
+      </p>
+      <a href="#contact" class="btn btn-gold">Book a Free Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div>
+        <span class="tag" data-edit="contact-tag">Get in Touch</span>
+        <h2 class="section-title" data-edit="contact-title">
+          Schedule Your<br><em>Free Consultation</em>
+        </h2>
+        <p class="section-sub" data-edit="contact-sub">
+          Tell us about your situation. The first conversation is always
+          confidential and at no cost to you.
+        </p>
+
+        <div class="contact-info">
+          <div class="contact-item reveal">
+            <div class="contact-icon-wrap" aria-hidden="true">
+              <i class="ti ti-phone"></i>
+            </div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">
+                <a href="tel:+2348124179931" data-edit="contact-phone">08124179931</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-1">
+            <div class="contact-icon-wrap" aria-hidden="true">
+              <i class="ti ti-mail"></i>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">
+                <a href="mailto:Dailsattorneys@gmail.com" data-edit="contact-email">Dailsattorneys@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-2">
+            <div class="contact-icon-wrap" aria-hidden="true">
+              <i class="ti ti-map-pin"></i>
+            </div>
+            <div>
+              <div class="contact-label">Office</div>
+              <div class="contact-val" data-edit="contact-address">
+                1 Legal Drive, Victoria Island<br>Lagos, Nigeria
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-item reveal reveal-delay-3">
+            <div class="contact-icon-wrap" aria-hidden="true">
+              <i class="ti ti-clock"></i>
+            </div>
+            <div>
+              <div class="contact-label">Office Hours</div>
+              <div class="contact-val" data-edit="contact-hours">
+                Mon – Fri: 8:00 AM – 6:00 PM<br>
+                Sat: 9:00 AM – 1:00 PM
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LinkedIn CTA -->
+        <a href="https://www.linkedin.com/in/deborah-dailo-aa5167301/"
+           target="_blank" rel="noopener noreferrer"
+           class="contact-linkedin-block reveal">
+          <div class="li-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452H16.893V14.883C16.893 13.555 16.866 11.846 15.041 11.846C13.191 11.846 12.905 13.291 12.905 14.785V20.452H9.351V9H12.765V10.561H12.811C13.288 9.661 14.448 8.711 16.181 8.711C19.782 8.711 20.448 11.081 20.448 14.166V20.452H20.447ZM5.337 7.433C4.193 7.433 3.274 6.507 3.274 5.368C3.274 4.23 4.194 3.305 5.337 3.305C6.477 3.305 7.401 4.23 7.401 5.368C7.401 6.507 6.476 7.433 5.337 7.433ZM7.119 20.452H3.555V9H7.119V20.452Z"/></svg>
+          </div>
+          <div>
+            <div class="li-text-label">Connect on LinkedIn</div>
+            <div class="li-text-val">DAILSATTORNEYS</div>
+          </div>
+          <i class="ti ti-arrow-up-right" style="margin-left:auto;color:var(--muted);font-size:1rem;" aria-hidden="true"></i>
+        </a>
+
+        <!-- Instagram CTA -->
+        <a href="https://www.instagram.com/dailsattorneys"
+           target="_blank" rel="noopener noreferrer"
+           class="contact-linkedin-block reveal"
+           style="margin-top:0.75rem;border-color:rgba(201,168,76,0.15);">
+          <div class="li-icon" aria-hidden="true"
+               style="background:radial-gradient(circle at 30% 110%,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);">
+            <i class="ti ti-brand-instagram" style="color:#fff;font-size:1.15rem;"></i>
+          </div>
+          <div>
+            <div class="li-text-label">Follow on Instagram</div>
+            <div class="li-text-val">@dailsattorneys</div>
+          </div>
+          <i class="ti ti-arrow-up-right" style="margin-left:auto;color:var(--muted);font-size:1rem;" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <!-- FORM -->
+      <div class="contact-form-wrap reveal">
+        <div class="form-title" data-edit="form-title">Send Us a Message</div>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-first">First Name</label>
+              <input type="text" id="f-first" placeholder="Emeka" required />
+            </div>
+            <div class="form-group">
+              <label for="f-last">Last Name</label>
+              <input type="text" id="f-last" placeholder="Nwosu" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-email">Email Address</label>
+            <input type="email" id="f-email" placeholder="you@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="f-phone">Phone Number</label>
+            <input type="tel" id="f-phone" placeholder="+234 800 000 0000" />
+          </div>
+          <div class="form-group">
+            <label for="f-area">Practice Area</label>
+            <select id="f-area" required>
+              <option value="" disabled selected>Select area of concern</option>
+              <option>Corporate Law</option>
+              <option>Real Estate Law</option>
+              <option>Family Law</option>
+              <option>Criminal Defense</option>
+              <option>Estate Planning</option>
+              <option>Employment Law</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-message">Your Message</label>
+            <textarea id="f-message" placeholder="Briefly describe your situation and how we can help…" required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+          <p class="form-note">Your information is protected by attorney-client privilege and will never be shared.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">DAILS <span>&</span> ATTORNEYS</div>
+        <p class="footer-desc" data-edit="footer-desc">
+          A full-service law firm committed to delivering expert legal counsel with integrity,
+          precision, and a genuine commitment to justice for every client we serve.
+        </p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/dails-attorneys"
+             target="_blank" rel="noopener noreferrer"
+             class="social-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452H16.893V14.883C16.893 13.555 16.866 11.846 15.041 11.846C13.191 11.846 12.905 13.291 12.905 14.785V20.452H9.351V9H12.765V10.561H12.811C13.288 9.661 14.448 8.711 16.181 8.711C19.782 8.711 20.448 11.081 20.448 14.166V20.452H20.447ZM5.337 7.433C4.193 7.433 3.274 6.507 3.274 5.368C3.274 4.23 4.194 3.305 5.337 3.305C6.477 3.305 7.401 4.23 7.401 5.368C7.401 6.507 6.476 7.433 5.337 7.433ZM7.119 20.452H3.555V9H7.119V20.452Z"/></svg>
+          </a>
+          <a href="mailto:info@dailsattorneys.com" class="social-btn" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="tel:+2348000000000" class="social-btn" aria-label="Call us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Practice Areas</div>
+        <ul class="footer-links">
+          <li><a href="#practice">Corporate Law</a></li>
+          <li><a href="#practice">Real Estate</a></li>
+          <li><a href="#practice">Family Law</a></li>
+          <li><a href="#practice">Criminal Defense</a></li>
+          <li><a href="#practice">Estate Planning</a></li>
+          <li><a href="#practice">Employment Law</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Firm</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://www.linkedin.com/company/dails-attorneys" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-head">Contact</div>
+        <ul class="footer-links" style="gap:0.75rem;display:flex;flex-direction:column;">
+          <li style="color:var(--muted);font-size:0.8rem;font-weight:300;line-height:1.7;" data-edit="footer-address">
+            1 Legal Drive<br>Victoria Island<br>Lagos, Nigeria
+          </li>
+          <li><a href="tel:+2348000000000" data-edit="footer-phone">+234 800 000 0000</a></li>
+          <li><a href="mailto:info@dailsattorneys.com" data-edit="footer-email">info@dailsattorneys.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; <span id="year"></span> Dails Attorneys. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Disclaimer</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button id="scroll-top" aria-label="Scroll to top"
+  style="position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;
+         background:var(--gold);color:var(--bg);border:none;border-radius:50%;
+         display:flex;align-items:center;justify-content:center;
+         cursor:pointer;opacity:0;transition:opacity 0.3s,transform 0.3s;
+         z-index:800;font-size:1.1rem;pointer-events:none;">
+  <i class="ti ti-arrow-up" aria-hidden="true"></i>
+</button>
+
+<!-- Toast notification -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+<script>
+  /* Set current year in footer */
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
